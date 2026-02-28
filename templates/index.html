@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Energy Prediction System</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+
+    <h1>Industrial Energy Consumption Predictor</h1>
+
+    <form method="POST">
+
+       <select name="building">
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Industrial">Industrial</option>
+        </select>
+
+        <label>Square Footage:</label>
+        <input type="number" name="square" required><br><br>
+
+        <label>Number of Occupants:</label>
+        <input type="number" name="occupants" required><br><br>
+
+        <label>Appliances Used:</label>
+        <input type="number" name="appliances" required><br><br>
+
+        <label>Average Temperature:</label>
+        <input type="number" step="0.1" name="temp" required><br><br>
+
+        <select name="day">
+            <option value="Weekday">Weekday</option>
+            <option value="Weekend">Weekend</option>
+        </select>
+
+        <button type="submit">Predict Energy</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Predicted Energy Consumption: {{ prediction }}</h2>
+        <p>Average Historical Threshold: {{ threshold }}</p>
+        <div class="dashboard">
+        <h2>Model Insights</h2>
+        <img src="{{ url_for('static', filename='feature_importance.png') }}" width="500">
+    </div>
+    {% endif %}
+
+    {% if alert %}
+        <h3 class="{{ alert_class }}">{{ alert }}</h3>
+    {% endif %}
+
+</body>
+</html>
